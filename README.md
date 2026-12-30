@@ -12,6 +12,10 @@ sales (CSV) → SQLite → forecast → inventory policy → linear program → 
 
 50 items, 10 regions, 3 warehouses, 3 sources. Sales are real (M5, Walmart). **The network is simulated**: M5 has no warehouses, freight or lead times.
 
+![Dashboard: closing the Fresno warehouse doubles logistics cost, and the plan reroutes shipments through Dallas and Joliet](docs/images/dashboard_en.png)
+
+*What if the Fresno warehouse closed? Logistics cost doubles from $21,180 to $42,695, but every order can still be delivered through Dallas and Joliet.*
+
 ## Results over 14 four-week periods
 
 | Question | Result |
@@ -46,6 +50,10 @@ streamlit run app.py                 # dashboard
 | `python -m pytest` | Runs the tests; M5 is not needed |
 
 Every run writes the report in both languages: `report_en.html` and `report_fr.html`. Switch the dashboard language at the top of the sidebar, or open it in English directly by adding `?lang=en` to the address.
+
+![Report: summary figures and forecast error by method](docs/images/report_en.png)
+
+*Top of the report written by each run.*
 
 ## Proof of automation
 

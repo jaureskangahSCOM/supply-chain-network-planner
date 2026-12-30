@@ -12,6 +12,10 @@ ventes (CSV) → SQLite → prévision → politique de stock → programme lin�
 
 50 articles, 10 régions, 3 entrepôts, 3 sources. Les ventes sont réelles (M5, Walmart). **Le réseau est simulé** : M5 ne contient ni entrepôts, ni transport, ni délais.
 
+![Tableau de bord : fermer l'entrepôt de Fresno double le coût logistique et le plan fait passer les livraisons par Dallas et Joliet](docs/images/dashboard_fr.png)
+
+*Et si l'entrepôt de Fresno fermait ? Le coût logistique double, de 21 180 $ à 42 695 $, mais toutes les commandes restent livrables par Dallas et Joliet.*
+
 ## Résultats sur 14 périodes de 4 semaines
 
 | Question | Résultat |
@@ -47,6 +51,10 @@ streamlit run app.py               # tableau de bord
 | `python -m pytest` | Lance les tests, sans avoir besoin de M5 |
 
 Chaque exécution écrit le rapport dans les deux langues : `report_fr.html` et `report_en.html`. Le tableau de bord se change en haut du menu, ou s'ouvre directement en anglais avec `?lang=en` à la fin de l'adresse.
+
+![Rapport : chiffres clés et erreur de prévision par méthode](docs/images/report_fr.png)
+
+*Haut du rapport écrit à chaque exécution.*
 
 ## La preuve d'automatisation
 

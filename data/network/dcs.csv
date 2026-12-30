@@ -1,0 +1,4 @@
+dc,city,lat,lon,capacity_kg_week,handling_cost_kg
+DC_FRESNO,Fresno,36.74,-119.79,6340,0.055
+DC_DALLAS,Dallas,32.78,-96.8,8720,0.04
+DC_JOLIET,Joliet,41.53,-88.08,7130,0.045

@@ -1,0 +1,4 @@
+source,city,lat,lon,capacity_kg_week,prep_days
+SRC_WEST,Long Beach,33.77,-118.19,10300,14
+SRC_SOUTH,Laredo,27.51,-99.51,9510,10
+SRC_EAST,Columbus,39.96,-83.0,9510,7

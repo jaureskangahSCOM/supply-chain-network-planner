@@ -1,0 +1,25 @@
+# Tous les réglages du système. Modifier ici, jamais dans le code.
+
+data:
+  initial_weeks: 104        # historique chargé à la première exécution (24 mois)
+  period_weeks: 4           # chaque exécution reçoit une nouvelle période de 4 semaines
+
+forecast:
+  test_weeks: 26            # semaines réservées au test : jamais vues pour choisir une méthode
+  min_train_weeks: 53       # historique minimal avant la première prévision du backtest
+
+inventory:
+  service_level: 0.95       # niveau de service visé par cycle de réapprovisionnement
+  review_weeks: 1           # le stock est vérifié chaque semaine
+  order_cost: 6.0           # $ par ligne de commande
+  holding_rate: 0.25        # coût de possession annuel, en part de la valeur
+  abc: {A: 0.80, B: 0.95}   # seuils cumulés de la valeur vendue
+
+network:
+  road_factor: 1.2          # distance routière = distance à vol d'oiseau x 1,2
+  inbound_rate: 0.00012     # $ par kg et par km, source -> entrepôt (camion complet)
+  outbound_rate: 0.00035    # $ par kg et par km, entrepôt -> région (charge partielle)
+  unmet_penalty: 1000.0     # $ par unité non livrée dans le modèle (dernier recours)
+  km_per_day: 700
+  freight_multiplier: 1.0
+  dc_capacity_multiplier: 1.0

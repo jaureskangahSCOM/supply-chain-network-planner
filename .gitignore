@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+# Données M5 (à télécharger depuis Kaggle) et fichiers produits
+data/raw/
+data/feed/
+data/planner.db
+outputs/

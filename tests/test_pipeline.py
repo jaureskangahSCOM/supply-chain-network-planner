@@ -138,3 +138,4 @@ def test_run_completes_when_capacity_is_too_low(go, cfg, scale):
     assert r["summary"]["saving"] is None and r["summary"]["service_plan"] < 1
     page = (r["folder"] / "report_en.html").read_text()
     assert "no comparison" in page and "undelivered and reported" in page
+    assert "Sites limiting deliveries" in page and "capacity would save about" not in page

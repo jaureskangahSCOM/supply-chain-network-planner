@@ -138,6 +138,8 @@ def render(L: Lang, res, policy, net, cfg, s, digest, control, history, tracking
                           money(j["cost_plan"]), pct(j["saving"]), r.results_hash))
     tight = plan["usage"][plan["usage"]["shadow_price"] > 1e-6]
     dual = " ".join(L("dual", s=names[r.node], m=money(1000 * r.shadow_price)) for r in tight.itertuples()) or L("no_dual")
+    if len(plan["unmet"]):    # le prix dual reflète alors la pénalité fictive, pas une économie
+        dual = L("dual_short", s=", ".join(names[n] for n in tight["node"]))
     verdict = L("hit") if res["simulation"].loc["measured", "coverage"] >= level else L("miss", p=pct(level, 0))
     head = lambda *keys: [L(k) for k in keys]
     title = f"{L('title')}, {s['as_of']}"

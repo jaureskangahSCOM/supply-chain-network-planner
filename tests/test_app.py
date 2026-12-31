@@ -24,6 +24,8 @@ def test_switching_language_keeps_the_scenario():
         app.slider(key=f"cap_{dc}").set_value(0)
     app.run()
     assert not app.exception and "cannot be delivered" in app.warning[0].value
+    values = next(d.value["Value of 1 more t"] for d in app.dataframe if "Value of 1 more t" in d.value)
+    assert "Not enough capacity" in set(values) and set(values) <= {"Not enough capacity", "$0"}
 
 
 def test_online_demo_says_sales_are_simulated(tmp_path):

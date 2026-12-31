@@ -137,10 +137,13 @@ with t3:
     with y:
         st.subheader(L("a_h_cap"))
         u = res["plan"]["usage"]
+        # En cas de manque, le prix dual reflète la pénalité fictive des unités non livrées, pas une économie.
+        lacking = len(res["plan"]["unmet"]) > 0
+        value = lambda v: L("a_lacking") if lacking and v > 1e-6 else money(1000 * v)
         st.dataframe(pd.DataFrame({L("a_site"): u["node"].map(city), L("a_used"): (u["used_kg"] / 1000).map(lambda v: num(v, 1)),
                                    L("a_cap"): (u["capacity_kg"] / 1000).map(lambda v: num(v, 1)),
-                                   L("a_value"): (u["shadow_price"] * 1000).map(money)}), hide_index=True, width="stretch")
-        st.caption(L("a_full"))
+                                   L("a_value"): u["shadow_price"].map(value)}), hide_index=True, width="stretch")
+        st.caption(L("a_full_short" if lacking else "a_full"))
     st.subheader(L("a_h_flow"))
     w = net["sku"].set_index("sku")["weight_kg"]
     out = res["plan"]["outbound"]

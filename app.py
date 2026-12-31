@@ -1,6 +1,7 @@
 """Tableau de bord : streamlit run app.py. Les réglages recalculent tout, sans toucher à la base."""
 import copy
 import json
+import sqlite3
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -21,7 +22,11 @@ st.query_params["lang"] = code
 L = Lang(code)
 num, pct, money = L.num, L.pct, L.money
 path = pipeline.ROOT / "data/planner.db"
-con = db.connect(path) if path.exists() else None
+demo = not path.exists()                                # en ligne : ventes simulées, car M5 ne peut pas être publié
+if demo:
+    path = pipeline.ROOT / "data/demo/planner.db"
+# Lecture seule : plusieurs visiteurs partagent la même base.
+con = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True) if path.exists() else None
 runs = pd.read_sql("SELECT * FROM run ORDER BY run_id", con) if con else pd.DataFrame()
 if runs.empty:
     st.info(L("a_empty"))
@@ -62,7 +67,9 @@ city = dict(zip(net["dc"]["dc"], net["dc"]["city"])) | dict(zip(net["source"]["s
     | {r.region: f"{r.region} ({r.city})" for r in net["region"].itertuples()}
 
 st.title(L("title"))
-st.caption(L("a_sub", d=as_of))
+if demo:
+    st.info(L("a_demo", u="https://github.com/jaureskangahSCOM/supply-chain-network-planner" + ("/blob/main/README.fr.md" if code == "fr" else "#readme")))
+st.caption(L("a_sub_demo" if demo else "a_sub", d=as_of))
 
 
 def tile(col, label, value, delta, text, inverse=False):

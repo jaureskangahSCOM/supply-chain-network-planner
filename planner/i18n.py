@@ -121,6 +121,12 @@ TEXT = {
     "a_safe": ("Ces réglages ne modifient ni la base ni config.yaml.", "These settings change neither the database nor config.yaml."),
     "a_sub": ("Ventes réelles M5 jusqu'à la semaine du {d}. Réseau, coûts et stock de départ simulés. Écarts calculés face aux réglages de base.",
               "Real M5 sales up to the week of {d}. Network, costs and opening stock are simulated. Changes are measured against the base settings."),
+    "a_sub_demo": ("Ventes simulées jusqu'à la semaine du {d}. Réseau, coûts et stock de départ simulés. Écarts calculés face aux réglages de base.",
+                   "Simulated sales up to the week of {d}. Network, costs and opening stock are simulated too. Changes are measured against the base settings."),
+    "a_demo": ("**Version de démonstration : les ventes sont simulées.** Les règles de Kaggle interdisent de publier les ventes M5. "
+               "Les calculs sont les mêmes, mais les chiffres diffèrent de ceux du projet. [Voir les résultats sur les ventes réelles]({u})",
+               "**Demo version: sales are simulated.** Kaggle's rules do not allow the M5 sales to be published. "
+               "The calculations are the same, but the figures differ from the project's. [See the results on real sales]({u})"),
     "a_cost": ("Coût logistique, {h} semaines", "Logistics cost, {h} weeks"), "a_service": ("Commandes livrables", "Orders deliverable"),
     "a_stock": ("Stock moyen simulé", "Average simulated stock"), "a_fill": ("Unités servies (simulation)", "Units served (simulation)"),
     "a_points": ("{x} pt", "{x} pts"),

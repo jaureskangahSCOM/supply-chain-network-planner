@@ -31,7 +31,9 @@ Les pourcentages d'économie dépendent des coûts simulés. Ils montrent que la
 
 ## Démarrer
 
-Il faut Python 3.11 et deux fichiers de [M5 Forecasting](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), à placer dans `data/raw/` : `sales_train_evaluation.csv` et `calendar.csv`. Ils ne sont pas inclus dans ce dépôt.
+Il faut Python 3.11 et deux fichiers de [M5 Forecasting](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), à placer dans `data/raw/` : `sales_train_evaluation.csv` et `calendar.csv`. Ils ne sont pas inclus dans ce dépôt : les règles de Kaggle l'interdisent.
+
+Pour voir le tableau de bord sans M5, saute les deux commandes de données ci-dessous et lance `streamlit run app.py`. Il s'ouvre alors sur des **ventes simulées** : ses chiffres diffèrent de ceux ci-dessus.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -99,4 +101,6 @@ Chaque exécution passe cinq contrôles, dont le coût recalculé en SQL sans le
 | `planner/plan.py`, `pipeline.py`, `report.py` | Enchaînement, contrôles, rapport |
 | `planner/i18n.py` | Tous les textes affichés, en français et en anglais |
 | `app.py` | Tableau de bord avec scénarios |
+| `scripts/prepare_data.py` | Prépare les ventes réelles M5 |
+| `scripts/make_demo.py`, `data/demo/` | Ventes simulées pour la démonstration en ligne |
 

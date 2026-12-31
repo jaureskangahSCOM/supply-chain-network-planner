@@ -31,7 +31,9 @@ The savings depend on simulated costs. They show that the method works, not what
 
 ## Getting started
 
-You need Python 3.11 and two files from [M5 Forecasting](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), placed in `data/raw/`: `sales_train_evaluation.csv` and `calendar.csv`. They are not included in this repository.
+You need Python 3.11 and two files from [M5 Forecasting](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), placed in `data/raw/`: `sales_train_evaluation.csv` and `calendar.csv`. They are not included in this repository: Kaggle's rules do not allow it.
+
+To see the dashboard without M5, skip the two data commands below and run `streamlit run app.py`. It then opens on **simulated sales**, so its figures differ from those above.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -98,5 +100,7 @@ Each run goes through five checks, including the cost recomputed in SQL without 
 | `planner/plan.py`, `pipeline.py`, `report.py` | Orchestration, checks, report |
 | `planner/i18n.py` | Every displayed text, in French and English |
 | `app.py` | Dashboard with scenarios |
+| `scripts/prepare_data.py` | Prepares the real M5 sales |
+| `scripts/make_demo.py`, `data/demo/` | Simulated sales for the online demo |
 
 Code comments are in French.

@@ -1,10 +1,12 @@
-"""Le tableau de bord, dans les deux langues. Sauté tant qu'aucune exécution n'existe."""
-import pytest
+"""Le tableau de bord, dans les deux langues. Sans data/planner.db, il s'ouvre sur la démonstration."""
+import hashlib
+import shutil
+import subprocess
+import sys
+
 from streamlit.testing.v1 import AppTest
 
 from conftest import ROOT
-
-pytestmark = pytest.mark.skipif(not (ROOT / "data/planner.db").exists(), reason="lancer d'abord run_pipeline.py")
 
 
 def test_switching_language_keeps_the_scenario():
@@ -22,3 +24,27 @@ def test_switching_language_keeps_the_scenario():
         app.slider(key=f"cap_{dc}").set_value(0)
     app.run()
     assert not app.exception and "cannot be delivered" in app.warning[0].value
+
+
+def test_online_demo_says_sales_are_simulated(tmp_path):
+    """Une copie sans données M5, comme sur Streamlit : bandeau visible, base jamais modifiée."""
+    for name in ("app.py", "config.yaml"):
+        shutil.copy(ROOT / name, tmp_path)
+    shutil.copytree(ROOT / "planner", tmp_path / "planner")
+    shutil.copytree(ROOT / "data/network", tmp_path / "data/network")
+    shutil.copytree(ROOT / "data/demo", tmp_path / "data/demo")
+    script = tmp_path / "check.py"
+    script.write_text("""
+from streamlit.testing.v1 import AppTest
+for lang, word in (("fr", "simulées"), ("en", "simulated")):
+    app = AppTest.from_file("app.py", default_timeout=60)
+    app.query_params["lang"] = lang
+    app.run()
+    assert not app.exception and word in app.info[0].value and len(app.metric) == 4
+    assert "M5" not in app.caption[-1].value and "M5" not in "".join(c.value for c in app.caption)
+""")
+    base = tmp_path / "data/demo/planner.db"
+    before = hashlib.sha256(base.read_bytes()).hexdigest()
+    done = subprocess.run([sys.executable, "check.py"], cwd=tmp_path, capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr[-2000:]
+    assert hashlib.sha256(base.read_bytes()).hexdigest() == before

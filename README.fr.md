@@ -4,6 +4,8 @@
 
 **Une commande, quatre décisions liées :** prévoir la demande, fixer le stock, choisir les routes, publier le rapport.
 
+**[Essayer le tableau de bord en ligne](https://supply-chain-network-planner.streamlit.app/?lang=fr)** (sans compte). Il utilise des ventes simulées, car les règles de Kaggle interdisent de publier les données M5. Si l'application est en veille, réveille-la et attends environ une minute.
+
 ```
 ventes (CSV) → SQLite → prévision → politique de stock → programme linéaire → rapport HTML + CSV
                              └ son erreur fixe le        └ ses commandes deviennent

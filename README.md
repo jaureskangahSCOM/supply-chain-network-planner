@@ -4,6 +4,8 @@
 
 **One command, four linked decisions:** forecast demand, set inventory levels, choose routes, publish the report.
 
+**[Try the live dashboard](https://supply-chain-network-planner.streamlit.app/?lang=en)** (no account needed). It runs on simulated sales, because Kaggle's rules do not allow the M5 data to be published. If the app is asleep, wake it up and wait about a minute.
+
 ```
 sales (CSV) → SQLite → forecast → inventory policy → linear program → HTML report + CSV
                           └ its error sets       └ its orders become
